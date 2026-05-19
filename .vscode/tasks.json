@@ -1,0 +1,30 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Start Backend Server Direct",
+			"type": "shell",
+			"command": "cd \"c:\\Users\\LENOVO\\OneDrive\\Documents\\Final Year Project11\\Final Year Project\\backend\" && node server.js"
+		},
+		{
+			"label": "Start Backend Server Batch",
+			"type": "shell",
+			"command": "start_backend.bat"
+		},
+		{
+			"label": "Start Backend Server Relative",
+			"type": "shell",
+			"command": ".\\start_backend.bat"
+		},
+		{
+			"label": "Kill Backend Server",
+			"type": "shell",
+			"command": ".\\kill_backend.bat"
+		},
+		{
+			"label": "Start Frontend",
+			"type": "shell",
+			"command": ".\\start_frontend.bat"
+		}
+	]
+}
