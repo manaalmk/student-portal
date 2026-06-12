@@ -1,2 +1,8 @@
 Final Year Project/venv
 Final Year Project/frontend/smart-office-frontend/node_modules
+Final Year Project/backend/node_modules/
+Final Year Project/backend/venv/
+Final Year Project/backend/.venv/
+Final Year Project/frontend/smart-office-frontend/node_modules/
+Final Year Project/**/node_modules/
+Final Year Project/**/venv/
