@@ -53,14 +53,33 @@ const StudentAttendance = () => {
       // Fetch from SECURE backend API with auth token
       const { data: { session } } = await supabase.auth.getSession();
       const token = session?.access_token;
+      console.log("API URL:", process.env.REACT_APP_API_URL);
+      const apiUrl = process.env.REACT_APP_API_URL;
 
-      const response = await fetch('/api/my-attendance', {
-        headers: {
-          'Authorization': `Bearer ${token}`,
-          'Content-Type': 'application/json'
-        }
-      });
-      const data = await response.json();
+console.log("API URL =", apiUrl);
+
+const url = `${apiUrl}/api/my-attendance`;
+
+console.log("Calling:", url);
+
+const response = await fetch(url, {
+  headers: {
+    Authorization: `Bearer ${token}`,
+    "Content-Type": "application/json",
+  },
+});
+
+console.log("Status:", response.status);
+      const text = await response.text();
+
+      let data;
+      try {
+        data = JSON.parse(text);
+      } catch (e) {
+        console.error("Backend returned HTML instead of JSON:", text);
+        throw new Error("Backend returned invalid response.");
+
+}
       console.log('my-attendance response', response.status, data);
 
       if (response.ok && data.success) {
